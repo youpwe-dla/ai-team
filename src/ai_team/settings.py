@@ -17,6 +17,9 @@ class Settings(BaseSettings):
     anthropic_api_key: str = ""
     claude_model: str = "claude-haiku-4-5"
 
+    audit_dir: str = "data/audit"  # git-ignored: data/ never leaves this machine
+    audit_store_text: bool = False  # keep only a hash of each request unless debugging
+
 
 @lru_cache
 def get_settings() -> Settings:
